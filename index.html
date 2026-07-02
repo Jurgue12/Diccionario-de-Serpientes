@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Diccionario pictórico, auditivo y científico de las serpientes de Costa Rica. Guía visual de especies venenosas y no venenosas." />
+  <meta name="theme-color" content="#0a1f0e" />
+  <meta property="og:title" content="Serpientes de Costa Rica — Guía Educativa" />
+  <meta property="og:description" content="Aprende a identificar serpientes costarricenses y evita matarlas por desinformación." />
+  <title>Serpientes de Costa Rica — Diccionario Pictórico</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="hero">
+    <svg class="hero__serpiente" viewBox="0 0 560 140" role="img" aria-label="Silueta de serpiente">
+      <path class="hero__trazo" d="M20,90 C60,30 110,150 160,90 S250,30 300,90 S400,150 450,90 C480,55 510,55 525,75" />
+      <circle cx="525" cy="75" r="9" fill="#c9a84c" />
+      <path class="hero__lengua" d="M534,75 L548,70 M534,75 L548,80" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    </svg>
+    <h1 class="hero__titulo">Diccionario Pictórico de <span>Serpientes de Costa Rica</span></h1>
+    <p class="hero__subtitulo">Guía visual, auditiva y científica para identificar serpientes, reducir el miedo y proteger la fauna silvestre.</p>
+  </header>
+
+  <!-- Navegación por secciones (pestañas) -->
+  <nav class="nav-secciones" aria-label="Secciones de la guía">
+    <div class="nav-secciones__interno" role="tablist">
+      <button type="button" class="nav-secciones__tab nav-secciones__tab--activa" role="tab" aria-selected="true" aria-controls="seccion-diccionario" data-seccion="diccionario">🐍 Diccionario</button>
+      <button type="button" class="nav-secciones__tab" role="tab" aria-selected="false" aria-controls="seccion-mitos" data-seccion="mitos">Mitos</button>
+      <button type="button" class="nav-secciones__tab" role="tab" aria-selected="false" aria-controls="seccion-auxilios" data-seccion="auxilios">Primeros auxilios</button>
+      <button type="button" class="nav-secciones__tab" role="tab" aria-selected="false" aria-controls="seccion-corales" data-seccion="corales">Corales</button>
+      <button type="button" class="nav-secciones__tab" role="tab" aria-selected="false" aria-controls="seccion-casa" data-seccion="casa">En casa</button>
+    </div>
+  </nav>
+
+  <div class="app-secciones">
+
+    <!-- ===== SECCIÓN: DICCIONARIO (primera / por defecto) ===== -->
+    <section class="seccion-panel seccion-panel--activa" id="seccion-diccionario" role="tabpanel" aria-labelledby="tab-diccionario">
+      <div class="controles" id="controlesDiccionario">
+        <div class="controles__interno controles__interno--busqueda">
+          <div class="buscador">
+            <span class="buscador__icono" aria-hidden="true">🔍</span>
+            <input type="search" id="buscador" class="buscador__input" placeholder="Buscar especie…" aria-label="Buscar serpiente" autocomplete="off" />
+          </div>
+          <button type="button" class="controles__toggle" id="toggleFiltros" aria-expanded="false" aria-controls="panelFiltros">
+            Filtros <span class="controles__toggle-icon" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="controles__panel" id="panelFiltros">
+          <div class="controles__interno controles__interno--primarios">
+            <div class="filtros filtros--scroll" role="group" aria-label="Filtrar serpientes">
+              <button class="filtros__boton filtros__boton--activo" data-filtro="todas">Todas</button>
+              <button class="filtros__boton" data-filtro="venenosa">Venenosas</button>
+              <button class="filtros__boton" data-filtro="segura">No Venenosas</button>
+              <button class="filtros__boton" data-filtro="region">Por Región</button>
+            </div>
+          </div>
+
+          <div class="controles__interno controles__interno--filtros-rapidos">
+            <p class="filtros-rapidos__etiqueta">¿Cómo la vio?</p>
+            <div class="filtros filtros--rapidos filtros--scroll" role="group" aria-label="Identificación rápida">
+              <button type="button" class="filtros__boton filtros__boton--rapido" data-rapido="verde">🟢 Verde</button>
+              <button type="button" class="filtros__boton filtros__boton--rapido" data-rapido="oscura">⬛ Oscura</button>
+              <button type="button" class="filtros__boton filtros__boton--rapido" data-rapido="anillada">🔴 Anillada</button>
+              <button type="button" class="filtros__boton filtros__boton--rapido" data-rapido="grande">📏 Grande</button>
+              <button type="button" class="filtros__boton filtros__boton--rapido" data-rapido="pequena">🔹 Pequeña</button>
+              <button type="button" class="filtros__boton filtros__boton--rapido" data-rapido="arbol">🌳 Árbol</button>
+              <button type="button" class="filtros__boton filtros__boton--rapido" data-rapido="agua">💧 Agua</button>
+              <button type="button" class="filtros__boton filtros__boton--rapido" data-rapido="triangular">🔺 Triangular</button>
+            </div>
+          </div>
+
+          <div class="controles__interno controles__interno--region" id="selectorRegionWrap" style="display:none;">
+            <div class="filtros filtros--scroll" id="selectorRegion" role="group" aria-label="Seleccionar región"></div>
+          </div>
+        </div>
+      </div>
+
+      <main class="galeria">
+        <h2 class="galeria__titulo">Diccionario de Especies</h2>
+        <p class="galeria__intro">Explore las serpientes de Costa Rica con fotos, audio y fichas detalladas.</p>
+        <p class="galeria__conteo" id="conteo"></p>
+        <section class="cuadricula" id="cuadricula" aria-live="polite"></section>
+      </main>
+    </section>
+
+    <!-- ===== SECCIÓN: MITOS ===== -->
+    <section class="seccion-panel" id="seccion-mitos" role="tabpanel" hidden>
+      <div class="educacion educacion--panel" aria-labelledby="titulo-mitos">
+        <div class="educacion__contenedor">
+          <h2 class="educacion__titulo" id="titulo-mitos">Mitos vs. Realidades</h2>
+          <p class="educacion__intro">Muchas serpientes mueren por creencias falsas. Conocer la verdad puede salvar vidas — humanas y de serpientes.</p>
+          <div class="tabla-mitos">
+            <div class="tabla-mitos__fila tabla-mitos__fila--encabezado"><span>Mito</span><span>Realidad</span></div>
+            <div class="tabla-mitos__fila"><span>"Todas las serpientes son venenosas"</span><span>De las más de 140 especies en Costa Rica, solo una fracción es peligrosa para humanos. La mayoría es inofensiva.</span></div>
+            <div class="tabla-mitos__fila"><span>"Hay que matarla para estar seguro"</span><span>Intentar matarla aumenta el riesgo de mordedura. Además, matar fauna silvestre es ilegal (Ley de Vida Silvestre 7317).</span></div>
+            <div class="tabla-mitos__fila"><span>"El terciopelo persigue a las personas"</span><span>No persigue. Se defiende si se siente acorralada o pisada. Aléjese despacio y deje espacio.</span></div>
+            <div class="tabla-mitos__fila"><span>"Una serpiente sin cabeza puede morder"</span><span>El reflejo de mordida puede durar minutos, pero no es una serpiente viva. Mantenga distancia igualmente.</span></div>
+            <div class="tabla-mitos__fila"><span>"Si es de colores vivos, es venenosa"</span><span>Muchas serpientes inofensivas imitan corales (falsa coral, falsa coralillo). No juzgue solo por el color.</span></div>
+            <div class="tabla-mitos__fila"><span>"Las serpientes no sirven para nada"</span><span>Controlan roedores, plagas y otras serpientes venenosas. Son esenciales para el equilibrio del ecosistema.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECCIÓN: PRIMEROS AUXILIOS ===== -->
+    <section class="seccion-panel" id="seccion-auxilios" role="tabpanel" hidden>
+      <div class="educacion educacion--panel educacion--alerta" aria-labelledby="titulo-auxilios">
+        <div class="educacion__contenedor">
+          <h2 class="educacion__titulo" id="titulo-auxilios">Primeros Auxilios ante Mordedura</h2>
+          <p class="educacion__intro">Ante una mordedura, el tiempo es crítico. Siga estos pasos mientras busca atención médica.</p>
+          <div class="pasos-grid">
+            <article class="paso paso--si">
+              <h3 class="paso__titulo">Qué SÍ hacer</h3>
+              <ul class="paso__lista">
+                <li>Mantenga la calma y aleje a la víctima del lugar.</li>
+                <li>Llame de inmediato al <strong>911</strong> o al Centro Nacional de Intoxicaciones: <strong>2223-1028</strong>.</li>
+                <li>Inmovilice el miembro mordido por debajo del corazón.</li>
+                <li>Retire anillos, relojes o ropa ajustada antes de que hinche.</li>
+                <li>Anote la hora de la mordedura.</li>
+                <li>Traslade a un centro médico lo antes posible (antídoto polivalente disponible en hospitales).</li>
+                <li>Si es seguro, tome una foto de la serpiente desde lejos para ayudar a los médicos.</li>
+              </ul>
+            </article>
+            <article class="paso paso--no">
+              <h3 class="paso__titulo">Qué NO hacer</h3>
+              <ul class="paso__lista">
+                <li>No aplique torniquetes ni ligaduras.</li>
+                <li>No corte la herida ni succione el veneno.</li>
+                <li>No aplique hielo, alcohol ni remedios caseros.</li>
+                <li>No mate la serpiente para identificarla.</li>
+                <li>No administre medicamentos sin indicación médica.</li>
+                <li>No corra ni camine innecesariamente (aumenta la circulación del veneno).</li>
+              </ul>
+            </article>
+          </div>
+          <p class="educacion__nota">En Costa Rica, el terciopelo (<em>Bothrops asper</em>) causa la mayoría de mordeduras graves, pero las muertes son raras con atención oportuna y antídoto.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECCIÓN: CORALES ===== -->
+    <section class="seccion-panel" id="seccion-corales" role="tabpanel" hidden>
+      <div class="educacion educacion--panel" aria-labelledby="titulo-corales">
+        <div class="educacion__contenedor">
+          <h2 class="educacion__titulo" id="titulo-corales">Coral Verdadera vs. Falsa Coral</h2>
+          <p class="educacion__intro">Una de las confusiones más peligrosas: matar inofensivas o manipular venenosas. Aprenda las diferencias clave.</p>
+          <div class="comparador">
+            <article class="comparador__tarjeta comparador__tarjeta--peligro">
+              <h3 class="comparador__nombre">Coral verdadera</h3>
+              <p class="comparador__cientifico"><em>Micrurus</em> spp.</p>
+              <ul class="comparador__lista">
+                <li>Anillos completos que rodean todo el cuerpo</li>
+                <li>Cabeza negra, corta y redondeada</li>
+                <li>Cola corta y puntiaguda</li>
+                <li>Cuerpo delgado y rígido</li>
+                <li>Esquiva; esconde la cabeza bajo el cuerpo</li>
+                <li><strong>Venenosa — no manipular nunca</strong></li>
+              </ul>
+              <button type="button" class="boton boton--secundario comparador__btn" data-especie="coral-centroamericana">Ver coral en el diccionario</button>
+            </article>
+            <article class="comparador__tarjeta comparador__tarjeta--seguro">
+              <h3 class="comparador__nombre">Falsa coral</h3>
+              <p class="comparador__cientifico"><em>Lampropeltis triangulum</em></p>
+              <ul class="comparador__lista">
+                <li>Anillos irregulares o incompletos en el vientre</li>
+                <li>Cabeza no negra; a menudo roja o manchada</li>
+                <li>Cola más larga</li>
+                <li>Cuerpo más activo y ágil</li>
+                <li>Come otras serpientes, incluso venenosas</li>
+                <li><strong>Inofensiva — no matar</strong></li>
+              </ul>
+              <button type="button" class="boton boton--secundario comparador__btn" data-especie="falsa-coral">Ver falsa coral</button>
+            </article>
+            <article class="comparador__tarjeta comparador__tarjeta--seguro">
+              <h3 class="comparador__nombre">Falsa coralillo</h3>
+              <p class="comparador__cientifico"><em>Erythrolamprus mimus</em></p>
+              <ul class="comparador__lista">
+                <li>Imita anillos rojos y negros</li>
+                <li>Cabeza pequeña, no negra uniforme</li>
+                <li>Comportamiento diurno y más visible</li>
+                <li>Depreda ranas y serpientes pequeñas</li>
+                <li><strong>Inofensiva — no matar</strong></li>
+              </ul>
+              <button type="button" class="boton boton--secundario comparador__btn" data-especie="falsa-coralillo">Ver falsa coralillo</button>
+            </article>
+          </div>
+          <blockquote class="educacion__cita">
+            <p>"Rojo con amarillo, mata al compañero; rojo con negro, amigo del hombre."</p>
+            <footer>— Rima popular, pero <strong>no siempre funciona</strong> en Costa Rica. Ante la duda, no toque la serpiente y aléjese.</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECCIÓN: EN CASA ===== -->
+    <section class="seccion-panel" id="seccion-casa" role="tabpanel" hidden>
+      <div class="educacion educacion--panel" aria-labelledby="titulo-casa">
+        <div class="educacion__contenedor">
+          <h2 class="educacion__titulo" id="titulo-casa">¿Serpiente en su casa o patio?</h2>
+          <p class="educacion__intro">Siga este protocolo. La mayoría de encuentros termina sin incidentes si se actúa con calma.</p>
+          <ol class="protocolo">
+            <li class="protocolo__paso"><span class="protocolo__numero">1</span><div><strong>Mantenga distancia</strong> (2–3 metros). No se acerque ni intente golpearla.</div></li>
+            <li class="protocolo__paso"><span class="protocolo__numero">2</span><div><strong>Aleje niños y mascotas</strong> del área sin generar pánico.</div></li>
+            <li class="protocolo__paso"><span class="protocolo__numero">3</span><div><strong>No intente capturarla ni matarla.</strong> El riesgo de mordedura es mayor al intentarlo.</div></li>
+            <li class="protocolo__paso"><span class="protocolo__numero">4</span><div><strong>Contacte rescate de fauna:</strong> SINAC, bomberos locales o grupos herpetológicos certificados.</div></li>
+            <li class="protocolo__paso"><span class="protocolo__numero">5</span><div><strong>Si puede salir sola:</strong> abra una puerta o portón y dé espacio. No la acorrale.</div></li>
+            <li class="protocolo__paso"><span class="protocolo__numero">6</span><div><strong>Observe desde lejos</strong> e identifíquela después en el diccionario.</div></li>
+          </ol>
+          <p class="educacion__nota">Recuerde: la gran mayoría de serpientes que entran a viviendas son inofensivas y buscan refugio o presas (ratones).</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalNombre">
+    <div class="modal__contenido">
+      <button class="modal__cerrar" id="modalCerrar" aria-label="Cerrar detalle">✕</button>
+      <div class="modal__media">
+        <span class="modal__insignia" id="modalInsignia"></span>
+        <img class="modal__imagen" id="modalImagen" src="" alt="" loading="lazy" />
+      </div>
+      <div class="modal__panel" id="modalPanel">
+        <h2 class="modal__nombre" id="modalNombre"></h2>
+        <p class="modal__cientifico" id="modalCientifico"></p>
+        <div class="modal__audio-barra">
+          <button class="boton boton--primario" id="modalAudioBtn" style="flex:0 1 auto;">🔊 Escuchar descripción completa</button>
+          <span class="modal__estado-audio" id="modalEstadoAudio"><span class="punto-audio"></span> Reproduciendo…</span>
+          <span class="aviso-sin-voz" id="avisoSinVoz">Tu navegador no soporta síntesis de voz; lee el texto a continuación.</span>
+        </div>
+        <div id="modalSecciones"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pie">
+    <p class="pie__emergencia">
+      Información educativa. Ante una mordedura, <strong>llame al 911</strong> o al
+      <strong>Centro Nacional de Intoxicaciones: 2223-1028</strong>. Mantenga la calma, inmovilice la zona y acuda de inmediato a un centro médico.
+    </p>
+    <p class="pie__creador">Proyecto educativo creado por <strong>Jurguen Salas Herrera</strong></p>
+    <p class="pie__creditos">
+      Datos herpetológicos basados en fuentes de
+      <a href="https://www.sinac.go.cr" target="_blank" rel="noopener">SINAC</a>,
+      INBio y bibliografía científica de serpientes neotropicales. Imágenes: Wikimedia Commons e iNaturalist.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
